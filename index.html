@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F6F1E6">
+<title>Constance — sciences & art</title>
+<meta name="description" content="Constance CGH — entre P1 LAS et création. Deux univers, un seul fil.">
+<meta property="og:title" content="Constance — sciences & art">
+<meta property="og:description" content="Bachibac, PASS LAS et création de contenu — deux passions, un seul chemin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://constancecgh.github.io/">
+<meta property="og:image" content="https://constancecgh.github.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F6F1E6;
+    --ink-soft:#EFE8D8;
+    --paper:#FFFFFF;
+    --paper-dim:#F1EBDD;
+    --steel:#3E6291;
+    --steel-bright:#5C82AE;
+    --gold:#B8720E;
+    --gold-bright:#D68A1A;
+    --line:rgba(15,27,45,0.12);
+    --radius:18px;
+    --text-main:#0F1B2D;
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    -webkit-tap-highlight-color:transparent;
+    color-scheme:light;
+    background:#F6F1E6;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#F6F1E6 !important;
+      --ink-soft:#EFE8D8 !important;
+      --paper:#FFFFFF !important;
+      --paper-dim:#F1EBDD !important;
+      --steel:#3E6291 !important;
+      --steel-bright:#5C82AE !important;
+      --gold:#B8720E !important;
+      --gold-bright:#D68A1A !important;
+      --line:rgba(15,27,45,0.12) !important;
+      --text-main:#0F1B2D !important;
+    }
+    html, body{ background:#F6F1E6 !important; color:#0F1B2D !important; }
+    .card{ background:#FFFFFF !important; color:#0F1B2D !important; }
+    .card-title{ color:#0F1B2D !important; }
+    h1{ color:#0F1B2D !important; }
+  }
+
+  body{
+    margin:0;
+    min-height:100svh;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(92,130,174,0.14), transparent 45%),
+      radial-gradient(circle at 90% 110%, rgba(199,154,61,0.16), transparent 50%),
+      var(--ink);
+    color:var(--text-main);
+    font-family:'Space Grotesk', sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:7vh 20px 6vh;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:440px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ---- Signature: pulse -> brushstroke ---- */
+  .signature{
+    width:100%;
+    max-width:280px;
+    height:46px;
+    margin-bottom:22px;
+  }
+  .signature path{
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-width:2.2;
+  }
+  .signature .pulse{ stroke:var(--steel); }
+  .signature .brush{ stroke:var(--gold); stroke-width:3.4; }
+
+  .signature path{
+    stroke-dasharray:420;
+    stroke-dashoffset:420;
+    animation:draw 1.8s cubic-bezier(.35,.02,.16,1) forwards;
+  }
+  .signature .brush{ animation-delay:.55s; }
+
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .monogram{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:15px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin-bottom:6px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2rem, 9vw, 2.6rem);
+    line-height:1.05;
+    text-align:center;
+    margin:0 0 14px;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--steel-bright);
+  }
+
+  .tagline{
+    text-align:center;
+    font-size:.98rem;
+    line-height:1.55;
+    color:rgba(15,27,45,0.65);
+    max-width:340px;
+    margin:0 0 46px;
+  }
+
+  .links{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .card{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    width:100%;
+    padding:20px 22px;
+    background:var(--paper);
+    color:var(--text-main);
+    border-radius:var(--radius);
+    text-decoration:none;
+    overflow:hidden;
+    border:1px solid rgba(15,27,45,0.08);
+    transition:transform .28s ease, box-shadow .28s ease;
+    box-shadow:0 2px 10px -6px rgba(15,27,45,0.15);
+  }
+  .card:hover, .card:focus-visible{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+  }
+  .card:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; }
+  .card:active{ transform:translateY(-1px) scale(.995); }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:5px;
+  }
+  .card.science::before{ background:linear-gradient(var(--steel), var(--steel-bright)); }
+  .card.art::before{ background:linear-gradient(var(--gold), var(--gold-bright)); }
+
+  .card-icon{
+    flex:0 0 auto;
+    width:42px; height:42px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--paper-dim);
+  }
+  .card.science .card-icon{ color:var(--steel); }
+  .card.art .card-icon{ color:var(--gold); }
+  .card-icon svg{ width:20px; height:20px; }
+
+  .card-text{ flex:1 1 auto; min-width:0; }
+  .eyebrow{
+    font-size:.66rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    margin:0 0 3px;
+  }
+  .card.science .eyebrow{ color:var(--steel); }
+  .card.art .eyebrow{ color:var(--gold); }
+
+  .card-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.14rem;
+    line-height:1.2;
+    margin:0 0 4px;
+  }
+  .card-desc{
+    font-size:.82rem;
+    line-height:1.4;
+    color:rgba(15,27,45,0.72);
+    margin:0;
+  }
+
+  .arrow{
+    flex:0 0 auto;
+    font-size:1.2rem;
+    color:rgba(15,27,45,0.35);
+    transform:translateX(0);
+    transition:transform .28s ease;
+  }
+  .card:hover .arrow{ transform:translateX(4px); }
+
+  .badge{
+    display:inline-block;
+    font-size:.6rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-main);
+    background:var(--gold-bright);
+    padding:2px 7px;
+    border-radius:20px;
+    margin-left:8px;
+    vertical-align:middle;
+    position:relative;
+    top:-1px;
+  }
+
+  .updated{
+    font-size:.68rem;
+    color:rgba(15,27,45,0.45);
+    margin-top:3px;
+  }
+
+  /* teaser card (à venir) */
+  .card.teaser{
+    background:transparent;
+    border:1px dashed var(--line);
+    color:var(--text-main);
+    cursor:default;
+  }
+  .card.teaser:hover{ transform:none; box-shadow:none; }
+  .card.teaser::before{ display:none; }
+  .card.teaser .card-icon{ background:rgba(15,27,45,0.05); color:var(--text-main); }
+  .card.teaser .eyebrow{ color:var(--gold-bright); }
+  .card.teaser .card-desc{ color:rgba(15,27,45,0.5); }
+  .card.teaser .arrow{ display:none; }
+  .soon{
+    font-size:.62rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:rgba(15,27,45,0.4);
+    border:1px solid rgba(15,27,45,0.2);
+    border-radius:20px;
+    padding:3px 9px;
+    flex:0 0 auto;
+  }
+
+  .socials{
+    display:flex;
+    gap:22px;
+    margin:34px 0 4px;
+  }
+  .socials a{
+    color:rgba(15,27,45,0.5);
+    display:flex;
+    transition:color .2s ease, transform .2s ease;
+  }
+  .socials a:hover, .socials a:focus-visible{
+    color:var(--gold-bright);
+    transform:translateY(-2px);
+  }
+  .socials svg{ width:20px; height:20px; }
+
+  footer{
+    margin-top:52px;
+    text-align:center;
+  }
+  .quote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:.92rem;
+    color:rgba(15,27,45,0.5);
+    max-width:300px;
+    line-height:1.5;
+    margin:0 0 14px;
+  }
+  .handle{
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:rgba(15,27,45,0.4);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .signature path{ animation:none; stroke-dashoffset:0; }
+    .card{ transition:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <svg class="signature" viewBox="0 0 280 46" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path class="pulse" d="M2,23 L45,23 L55,6 L66,40 L76,15 L84,23 L138,23"/>
+      <path class="brush" d="M138,23 C158,10 172,34 192,20 C208,9 222,30 244,17 C256,10 266,20 278,15"/>
+    </svg>
+
+    <div class="monogram">Constance · CGH</div>
+    <h1>Science et <em>art</em>,<br>la même ambition.</h1>
+    <p class="tagline">Je fais ma première année de médecine à Paris cette année, tout en créant du contenu entre science et art. Ce n'est que le début.</p>
+
+    <nav class="links" aria-label="Liens principaux">
+      <a class="card art" href="https://constancecgh.github.io/?src=hub" target="_blank" rel="noopener">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M8 15c1.2-3 2-9 4-9s2.8 6 4 9"/>
+          </svg>
+        </span>
+        <span class="card-text">
+          <span class="eyebrow">Filière bilingue</span>
+          <span class="card-title">Bachibac</span>
+          <span class="card-desc">Mes fiches pour la filière.</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card science" href="https://constancecgh.github.io/p1passlasprepration/index.html?src=hub" target="_blank" rel="noopener">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3V4z"/>
+            <path d="M18 20a3 3 0 003-3V6"/>
+            <path d="M8 8h6M8 12h6"/>
+          </svg>
+        </span>
+        <span class="card-text">
+          <span class="eyebrow">Réussir sa P1<span class="badge">Nouveau</span></span>
+          <span class="card-title">PASS LAS</span>
+          <span class="card-desc">Méthode, organisation, ressources pour cartonner.</span>
+          <span class="updated">Mis à jour août 2026</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <div class="card teaser" aria-disabled="true">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="14" height="12" rx="2"/>
+            <path d="M17 10l4-2.5v9L17 14"/>
+          </svg>
+        </span>
+        <span class="card-text">
+          <span class="eyebrow">Documentaire</span>
+          <span class="card-title">Ma P1</span>
+          <span class="card-desc">14 épisodes, tournage en cours.</span>
+        </span>
+        <span class="soon">Bientôt</span>
+      </div>
+    </nav>
+
+    <div class="socials">
+      <a href="https://www.tiktok.com/@constance.guechi" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-.9-.78-1.45-1.9-1.5-3.14h-3.02v13.4a2.7 2.7 0 11-2.7-2.7c.2 0 .4.02.6.05V10.4a5.7 5.7 0 00-.6-.03A5.73 5.73 0 003 16.1a5.73 5.73 0 0011.15 1.9c.28-.7.43-1.46.43-2.24V9.1a8.3 8.3 0 004.6 1.4V7.5a5.15 5.15 0 01-2.58-1.68z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/constanceguechi" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@constance_cgh" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+
+    <footer>
+      <p class="quote">« Pourquoi choisir, quand on peut avoir les deux ?<br>Deux passions, un seul chemin. »</p>
+      <p class="handle">@constance.cgh</p>
+    </footer>
+  </div>
+</body>
+</html>
